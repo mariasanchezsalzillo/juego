@@ -1,0 +1,198 @@
+String nombre;
+void main() {
+  animate(Menu);
+  nombre= readString("Nombre del jugador");
+  String mensaje = "Hola " + nombre + " bienvenido al juego.";
+ println(mensaje);
+}
+int moneda = 0;
+boolean m1 = true;
+boolean m2 = true;
+boolean gameover = false;
+
+void Menu() {
+ background(176,158,229);
+  textSize(15);
+  fill(0,0,0);
+  text("MENÚ", 140, 25);
+
+  fill(213,151,244);
+  rect(100, 100, 150, 40);
+  rect(100, 160, 150, 40);
+  rect(100, 220, 150, 40);
+
+  fill(255,255,255);
+  text("Jugar", 150, 125);
+  text("Instrucciones", 119, 185);
+  text("Créditos", 140, 245);
+
+
+if (mouseX > 100 && mouseX < 250 && mouseY > 100 && mouseY < 140) {
+  fill(49,142,252);
+  rect(100, 100, 150, 40);
+  fill (255,255,255);
+  text("Jugar", 150, 125);
+  if (mousePressed){animate(JugarPantalla);
+ }
+}
+
+if (mouseX > 100 && mouseX < 250 && mouseY > 160 && mouseY < 200) {
+  fill(49,142,252);
+  rect(100, 160, 150, 40);
+  fill(255,254,254);
+  text("Instrucciones", 119, 185);
+  if (mousePressed){animate(InstruccionesPantalla);
+  }
+}
+if (mouseX > 100 && mouseX < 250 && mouseY > 220 && mouseY < 260) {
+ fill(49,142,252);
+  rect(100, 220, 150, 40);
+  fill(255,255,255);
+  text("Créditos", 140, 245);
+  if (mousePressed){
+   animate(CreditosPantalla);
+  }
+}
+}
+
+void JugarPantalla() {
+  background (0,0,0);
+  fill(255,255,255);
+
+  if (keyPressed) {
+    if ((key == "w" || key == "W") && y - velocidad >= 0) {
+      y = y - velocidad;
+    }
+    if ((key == "s" || key == "S") && y + velocidad <= alto - tam) {
+      y = y + velocidad;
+    }
+    if ((key == "a" || key == "A") && x - velocidad >= 0) {
+      x = x - velocidad;
+    }
+    if ((key == "d" || key == "D") && x + velocidad <= ancho - tam) {
+      x = x + velocidad;
+    }
+  }
+
+
+  Jugador();
+  dibujarobstaculo();
+  nombreypuntos();
+  monedita1();
+  
+  text ("monedas:" + moneda, 10, 310);
+  if (moneda == 2) {
+    ganar ();
+  }
+}
+void ganar(){
+  background(88,255,0);
+  println ("HAS GANADO");
+}
+
+void gameOver (){
+  background(255,0,0);
+  println ("HAS PERDIDO");
+}
+
+void InstruccionesPantalla() {
+  background(244,179,255);
+  textSize(17);
+  fill(255,255,255);
+  text("Instrucciones", 10, 40);
+
+  VolverBoton();
+  instrucciones();
+}
+
+void CreditosPantalla() {
+  background(205,139,255);
+  textSize(18);
+  fill(255);
+  text("CRÉDITOS:", 100, 40);
+  text("Creado por María :) ",70, 100);
+
+
+  VolverBoton();
+}
+
+void VolverBoton() {
+  fill(213,151,244);
+  rect(20, 250, 100, 30);
+  fill(255,255,255);
+  text("Volver", 35, 275);
+  
+  if (mouseX > 20 && mouseX < 120 && mouseY > 250 && mouseY < 280) {
+    fill(153,181,255);
+    rect(20, 250, 100, 30);
+    fill(255,255,255);
+    text("Volver", 35, 275);
+    if (mousePressed) {
+      animate(Menu);
+    }
+  }
+}
+int x = 160;
+int y = 260;
+int tam = 30;
+int velocidad = 6;
+int ancho = 320;
+int alto = 320;
+
+void Jugador() {
+  fill(235,117,255);
+  ellipse(x, y, tam, tam);
+ if (x > 150 && x < 250 && y > 100 && y < 140) {
+  gameOver();  
+  }
+  }
+
+
+void dibujarobstaculo(){
+ fill(240,18,18); 
+ rect (150,100,100,40);
+ 
+} 
+
+void nombreypuntos(){
+  fill(255,255,255);
+  rect (230,270,100,50);
+  textSize(7);
+  fill(0,0,0);
+  text(nombre,240,285);
+}
+void monedita1() {
+
+  if (m1) {
+    fill(230,238,72);
+    ellipse(50,50,30,30);
+
+    if (x > 35 && x < 65 && y > 35 && y < 65) {
+      m1 = false;
+      moneda++;
+    }
+  }
+
+  if (m2) {
+    fill(230,238,72);
+    ellipse(250,180,30,30);
+
+    if (x > 235 && x < 265 && y > 165 && y < 195) {
+      m2 = false;
+      moneda++;
+    }
+  }
+}
+
+void instrucciones(){
+  fill(255,255,255);
+  textSize(11);
+  text("mueve el jugador rosa con las letras:",10,60);
+  fill(255,255,255);
+  text("W -> subir",50,100);
+  text("S -> bajar",50,120);
+  text ("A -> izquierda",50,140);
+  text ("D -> derecha",50,160);
+  text ("esquiva el obstaculo rojo y gana puntos",10,180); 
+  text ("con las monedas!!!",10,200);
+}
